@@ -48,7 +48,7 @@ npm ci
 npm run dev
 ~~~
 
-Abre http://localhost:5173. Para ejecutar el proyecto completo, configura también el [backend de Game of Dreams](https://github.com/Juan-Lozano-M/GODBACKEND/tree/main/flask-backend).
+Abre http://localhost:5173. Para ejecutar el proyecto completo, configura también el [backend de Game of Dreams](https://github.com/Juan-Lozano-M/GODBACKEND/blob/master/flask-backend/README.md).
 
 ### Configuración de servicios
 
