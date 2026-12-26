@@ -1,96 +1,116 @@
 # Game of Dreams (GOD)
 
-Plataforma web de orientación vocacional para estudiantes de bachillerato y universidad en Colombia. Este repositorio contiene **únicamente el frontend** (SPA en React), que se conecta a una API backend (Flask/Python) desplegada por separado.
+Plataforma de orientación vocacional para estudiantes de bachillerato y universidad en Colombia. Reúne información, testimonios, proyectos y herramientas de orientación para ayudarles a explorar sus intereses y tomar decisiones sobre su futuro académico y profesional.
 
-## Tecnologías principales
+![React](https://img.shields.io/badge/React_19-30363D?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-30363D?style=flat-square&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-30363D?style=flat-square&logo=tailwindcss&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-30363D?style=flat-square&logo=firebase&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-30363D?style=flat-square&logo=flask&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-30363D?style=flat-square&logo=mysql&logoColor=white)
 
-- **React 19** + **Vite 6**
-- **React Router 7** — enrutamiento (`src/main.jsx`)
-- **Tailwind CSS 4** (`@tailwindcss/vite`)
-- **Firebase Authentication** — login con correo/contraseña y Google
-- **Axios** — cliente HTTP hacia la API
-- **Framer Motion** — animaciones
-- **Lexical** — editor de texto enriquecido (creación de noticias)
-- **Recharts** — gráficas del panel de administración
-- **MUI / Heroicons / Lucide** — componentes e iconografía
+## Vista del proyecto
 
-## Requisitos
+![Página de inicio de Game of Dreams](https://github.com/user-attachments/assets/138f667a-41fd-46d2-a060-80fd66b9070e)
 
-- Node.js 20+
-- npm
+## Repositorios del proyecto
 
-## Instalación
+| Componente | Repositorio | Stack |
+| --- | --- | --- |
+| Frontend | **GODPROYECTO** (este repositorio) | React, Vite, Tailwind CSS, Axios |
+| Backend | [GODBACKEND](https://github.com/Juan-Lozano-M/GODBACKEND) | Python, Flask, SQLAlchemy, MySQL |
 
-```bash
-npm install
-```
+## Funcionalidades
 
-## Scripts disponibles
+- Registro, inicio de sesión con correo o Google y recuperación de contraseña mediante Firebase Authentication.
+- Perfil del estudiante y gestión de intereses.
+- Noticias, proyectos, testimonios y formulario de contacto.
+- Chatbot Michael para consultas de orientación vocacional.
+- Panel administrativo para gestión de contenido, moderación y estadísticas.
+- Editor de noticias con Lexical e integración de imágenes a través del backend y Cloudinary.
 
-```bash
-npm run dev       # Servidor de desarrollo (http://localhost:5173)
-npm run build     # Build de producción en dist/
-npm run preview   # Previsualiza el build de producción
-npm run lint      # Ejecuta ESLint sobre todo el proyecto
-```
+## Arquitectura y tecnologías
 
-No hay un test runner configurado (no existe script `test`).
+El frontend es una aplicación SPA que consume una API REST de Flask. Firebase gestiona la autenticación, el backend valida la identidad y almacena los datos en MySQL. La comunicación se realiza con Axios, mediante un interceptor que adjunta el token de autenticación.
 
-## Conexión con el backend
+| Área | Tecnologías |
+| --- | --- |
+| Interfaz | React 19, Vite 6, React Router 7, Tailwind CSS 4 |
+| Componentes | MUI, Heroicons, Lucide, Framer Motion |
+| Contenido | Lexical, Cloudinary |
+| Visualización | Recharts |
+| Autenticación y API | Firebase Authentication, Axios |
+| Despliegue | Netlify (frontend), Render (backend) |
 
-El frontend consume una API REST en:
+## Instalación local
 
-```
-https://godbackend.onrender.com
-```
+Requisitos: Node.js 20 o superior, npm y Git.
 
-Configurada como `baseURL` en [`src/config/axiosConfig.js`](src/config/axiosConfig.js), que además:
+~~~bash
+git clone https://github.com/Juan-Lozano-M/GODPROYECTO.git
+cd GODPROYECTO
+npm ci
+npm run dev
+~~~
 
-- Adjunta automáticamente `Authorization: Bearer <authToken>` (token guardado en `localStorage`).
-- Si una petición responde `401`, limpia `localStorage` y redirige a `/login`.
+Abre http://localhost:5173. Para ejecutar el proyecto completo, configura también el [backend de Game of Dreams](https://github.com/Juan-Lozano-M/GODBACKEND/tree/main/flask-backend).
 
-Si necesitas apuntar a un backend local, cambia el `baseURL` por `http://127.0.0.1:5000`.
+### Configuración de servicios
 
-## Estructura del proyecto
+- **Firebase:** en [src/firebaseConfig.js](src/firebaseConfig.js), configura un proyecto propio con Firebase Authentication y habilita los proveedores de correo/contraseña y Google.
+- **API REST:** la instancia de Axios se define en [src/config/axiosConfig.js](src/config/axiosConfig.js). Actualmente apunta al backend en Render. Para desarrollo local, cambia el baseURL a http://127.0.0.1:5000.
+- Mantén las credenciales privadas de Firebase Admin, Cloudinary y los demás servicios exclusivamente en el backend.
 
-```
+### Scripts
+
+~~~bash
+npm run dev      # Servidor de desarrollo
+npm run build    # Compilación en dist/
+npm run preview  # Previsualización del build
+npm run lint     # Análisis estático con ESLint
+~~~
+
+El frontend no incluye un script de pruebas automatizadas configurado.
+
+## Estructura
+
+~~~text
 src/
-├── main.jsx              # Definición de todas las rutas (createBrowserRouter)
-├── App.jsx               # Landing page pública ("/")
-├── LoginMain.jsx         # Layout de /login (rutas anidadas)
-├── firebaseConfig.js     # Configuración de Firebase Auth
-├── config/axiosConfig.js # Instancia de axios + interceptores
-├── guards/                # AdminRoute, ProtectedResetRoute
-├── services/              # Llamadas a la API (proyectos, contacto, visitas)
-├── pages/                 # Vistas (Login, Register, Dashboard, Admin/*, Noticias/*, ...)
+├── main.jsx               # Rutas de la aplicación
+├── App.jsx                # Página de inicio pública
+├── LoginMain.jsx          # Layout de autenticación
+├── firebaseConfig.js      # Configuración de Firebase
+├── config/axiosConfig.js  # Cliente HTTP e interceptores
+├── guards/                # Acceso administrativo y recuperación
+├── services/              # Consumo de endpoints
+├── pages/                 # Vistas públicas, usuario y administración
 └── components/
-    ├── index/             # Secciones de la landing (Navbar, Footer, Testimonios...)
-    ├── admin/              # Panel de administración (Sidebar, estadísticas, modales)
-    ├── inputs/             # Formularios + editor Lexical de noticias
-    ├── chatbot/            # Asistente flotante (ChatBot)
-    └── ...                 # alertas, buttons, cards, modals, noticia, profile
-```
+    ├── index/             # Componentes de la página de inicio
+    ├── admin/             # Componentes del panel administrativo
+    ├── inputs/            # Formularios y editor Lexical
+    └── chatbot/           # Asistente Michael
+~~~
 
 ## Rutas principales
 
 | Ruta | Descripción |
-|---|---|
-| `/` | Landing pública |
-| `/login`, `/register` | Autenticación |
-| `/login/recoverpassword`, `/login/resetpassword` | Recuperación de contraseña (Firebase) |
-| `/dashboard` | Panel del usuario autenticado |
-| `/noticiasv`, `/noticiasv/:slug` | Listado y detalle de noticias |
-| `/proyectosview` | Listado de proyectos |
-| `/contacto` | Formulario de contacto |
-| `/home`, `/home/newscreate`, `/notices`, `/statics`, `/projects`, `/projects/create` | Panel de administración (`/home` protegido por `AdminRoute`) |
+| --- | --- |
+| / | Página de inicio |
+| /login, /register | Autenticación |
+| /login/recoverpassword, /login/resetpassword | Recuperación de contraseña |
+| /verify-email | Verificación de correo |
+| /dashboard | Panel del usuario |
+| /noticiasv, /noticiasv/:slug | Listado y detalle de noticias |
+| /proyectosview, /testimonials, /contacto | Proyectos, testimonios y contacto |
+| /home, /home/newscreate, /notices, /statics, /projects, /projects/create | Vistas administrativas |
 
 ## Autenticación
 
-1. El usuario inicia sesión con Firebase (correo/contraseña o Google).
-2. El frontend envía el ID token de Firebase a `/auth/login` en el backend.
-3. El backend responde con el usuario y su rol; el frontend guarda en `localStorage`: `firebaseUID`, `authToken`, `userName`, `userEmail`, `userRole`, `profileImage`, `userPhoto`.
-4. Si `userRole === "Admin"`, se redirige a `/home`; en caso contrario a `/`.
+1. El estudiante inicia sesión en Firebase con correo/contraseña o Google.
+2. El frontend envía el ID token de Firebase a /auth/login en el backend.
+3. El backend responde con los datos del usuario y su rol; el cliente conserva el token y los datos de sesión en localStorage.
+4. Axios adjunta Authorization: Bearer al consumir la API y redirige a /login cuando recibe un 401. El acceso a /home se controla con AdminRoute.
 
 ## Despliegue
 
-El sitio se despliega en **Netlify** ([`netlify.toml`](netlify.toml)), con redirección SPA (`/* → /index.html`).
+Netlify compila el proyecto con Vite y utiliza [netlify.toml](netlify.toml) para redirigir las rutas SPA a index.html. El backend se despliega de forma independiente y debe estar configurado para aceptar el origen de la aplicación frontend.
+
+## Asistente Michael
+
+![Chatbot de orientación vocacional](https://github.com/user-attachments/assets/a42ba3f6-d621-4ee8-9247-d7995075cd10)
+
